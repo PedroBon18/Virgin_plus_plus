@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virgin++ | System</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+</head>
+<body>
+    
+    <audio id="sfx-login" src="sfx/login.mp3"></audio>
+    <audio id="sfx-click" src="sfx/click.mp3"></audio>
+    <audio id="sfx-quest" src="sfx/quest.mp3"></audio>
+
+    <div class="vignette"></div>
+
+    <div id="welcome-screen" class="modal-overlay">
+        <div class="system-window modal-content">
+            <div class="system-header">
+                <span class="alert-icon">!</span> SYSTEM NOTIFICATION
+            </div>
+            <div class="status-panel" style="text-align: center;">
+                <p class="system-msg">WELCOME, AWAKENED.</p>
+                <p class="system-submsg">Identifique-se para o Sistema iniciar a sincronização.</p>
+                
+                <div class="input-group">
+                    <label class="label">PLAYER NAME:</label>
+                    <input type="text" id="name-input" class="system-input" placeholder="Digite seu Nickname" autocomplete="off">
+                </div>
+
+                <div class="input-group">
+                    <label class="label">DATE OF BIRTH:</label>
+                    <input type="date" id="birth-input" class="system-input">
+                </div>
+
+                <button id="start-btn" class="system-btn">ACCEPT QUEST</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="main-interface" class="system-window" style="display: none;">
+        <div class="system-header">
+            <span class="alert-icon">!</span> PLAYER STATUS
+        </div>
+
+        <div class="status-panel" id="capture-area">
+            <div class="info-row">
+                <span class="label">NAME:</span>
+                <span class="value" id="player-name">PLAYER</span>
+            </div>
+            
+            <div class="info-row">
+                <span class="label">JOB:</span>
+                <span class="value" id="job">CALCULATING...</span>
+            </div>
+
+            <div class="info-row">
+                <span class="label">TITLE:</span>
+                <span class="value highlight" id="titulo">LOADING...</span>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="info-row">
+                <span class="label">LEVEL (AGE):</span>
+                <span class="value" id="nivel">0</span>
+            </div>
+
+            <div class="info-row column">
+                <span class="label">QUEST DURATION (STREAK):</span>
+                <span class="value monospace" id="countdown">00d 00h 00m 00s</span>
+            </div>
+
+            <div class="info-row column">
+                <div style="display: flex; justify-content: space-between; width: 100%;">
+                    <span class="label">XP (EXPERIENCE):</span>
+                    <span class="value monospace" style="font-size: 0.9rem;" id="xp-value">0 / 0</span>
+                </div>
+                <div class="hp-bar-container">
+                    <div class="hp-bar-fill" id="xp-bar-fill"></div>
+                </div>
+            </div>
+
+            <div class="daily-quest-container">
+                <button id="daily-btn" class="daily-btn">
+                    <span class="daily-icon">⚡</span> DAILY TRAINING <span id="daily-timer">(READY)</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <button id="history-btn" class="system-btn">LOGS</button>
+            <button id="share-btn" class="system-btn">SHARE</button> <button id="reset-btn" class="system-btn warning">RESET</button>
+        </div>
+    </div>
+
+    <div id="history-modal" class="modal-overlay" style="display: none;">
+        <div class="system-window modal-content history-content">
+            <div class="system-header">
+                DATABASE
+                <button id="close-history" class="close-btn">X</button>
+            </div>
+            
+            <div class="tabs-container">
+                <button id="tab-unlocked" class="tab-btn active">UNLOCKED</button>
+                <button id="tab-locked" class="tab-btn">UPCOMING</button>
+            </div>
+
+            <div class="history-list" id="history-unlocked"></div>
+            <div class="history-list" id="history-locked" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
